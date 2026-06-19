@@ -1,5 +1,167 @@
-# Object file
-*.o
-
-# Ada Library Information
-*.ali
+<!DOCTYPE html>  <html lang="ht">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>MK TRANSFER</title>  <style>  
+body{  
+font-family:Arial;  
+background:linear-gradient(135deg,#0099ff,#00cc66);  
+margin:0;  
+padding:20px;  
+}  
+  
+.container{  
+max-width:700px;  
+margin:auto;  
+background:white;  
+padding:20px;  
+border-radius:20px;  
+box-shadow:0 0 20px rgba(0,0,0,0.2);  
+}  
+  
+h1{  
+text-align:center;  
+color:#0099ff;  
+}  
+  
+.card{  
+background:#f8f8f8;  
+padding:15px;  
+margin-top:20px;  
+border-radius:15px;  
+}  
+  
+h2{  
+color:#00aa55;  
+}  
+  
+input{  
+width:100%;  
+padding:12px;  
+font-size:18px;  
+border:2px solid #0099ff;  
+border-radius:10px;  
+margin-top:10px;  
+}  
+  
+button{  
+width:100%;  
+padding:12px;  
+margin-top:10px;  
+font-size:18px;  
+background:#0099ff;  
+color:white;  
+border:none;  
+border-radius:10px;  
+cursor:pointer;  
+}  
+  
+button:hover{  
+background:#0077cc;  
+}  
+  
+.result{  
+margin-top:15px;  
+font-size:16px;  
+font-weight:bold;  
+color:#333;  
+white-space:pre-line;  
+}  
+  
+.whatsapp{  
+display:block;  
+text-align:center;  
+margin-top:15px;  
+background:#25D366;  
+color:white;  
+padding:12px;  
+border-radius:10px;  
+text-decoration:none;  
+font-weight:bold;  
+}  
+  
+small{  
+display:block;  
+margin-top:10px;  
+color:red;  
+font-weight:bold;  
+}  
+</style>  </head>  <body>  <div class="container">  <h1>💸 MK TRANSFER 💸</h1>  <a class="whatsapp" href="" target="_blank">  
+📲 ou dwe fe demand lan sou paj sa avan e tan konfimation  
+</a>  <div class="card">  
+<h2>Meru - Wise - Pana - Ava - Kat</h2>  <input type="number" id="pesos" placeholder="Antre kantite pesos">  
+<button onclick="calcMeru()">Kalkile</button>  <div class="result" id="result1"></div>  
+<button onclick="sendWhatsApp1()">Voye rezilta sou WhatsApp</button>  
+</div>  <div class="card">  
+<h2>Zelle - Cash App - PayPal</h2>  <input type="number" id="usd" placeholder="Antre kantite USD">  
+<button onclick="calcRecharge()">Kalkile</button>  <div class="result" id="result2"></div>  
+<button onclick="sendWhatsApp2()">Voye rezilta sou WhatsApp</button>  
+</div>  <small>  
+📌 Kondisyon: Nou ap fe recharj la apre verifikasyon resi a.    
+📌 Pa fè depo san otorizasyon.    
+📌 Sèl prèv ki valide se foto resi peman an.    
+📌 Pa rele apre depo a svp  
+</small>  </div>  <script>  
+  
+let lastResult1="";  
+let lastResult2="";  
+  
+function calcMeru(){  
+  
+let pesos=parseFloat(document.getElementById("pesos").value);  
+let usd=pesos/62;  
+let fee=0;  
+  
+if(usd>=5 && usd<=19) fee=2;  
+else if(usd>=20 && usd<=39) fee=3;  
+else if(usd>=40 && usd<=99) fee=4;  
+else if(usd>=100 && usd<=199) fee=6;  
+else if(usd>=200 && usd<=299) fee=8;  
+else if(usd>=300 && usd<=399) fee=10;  
+else if(usd>=400 && usd<=499) fee=15;  
+else if(usd>=500) fee=usd*0.04;  
+  
+let finalUsd=usd-fee;  
+  
+lastResult1=  
+`USD Brit: ${usd.toFixed(2)} $  
+Frè: ${fee.toFixed(2)} $  
+Kliyan resevwa: ${finalUsd.toFixed(2)} $`;  
+  
+document.getElementById("result1").innerText=lastResult1;  
+}  
+  
+function calcRecharge(){  
+  
+let usd=parseFloat(document.getElementById("usd").value);  
+  
+let fee=0;  
+  
+if(usd>=10 && usd<=19) fee=3;  
+else if(usd>=20 && usd<=40) fee=4;  
+else if(usd>=50) fee=usd*0.10;  
+  
+let finalUsd=usd-fee;  
+let pesos=finalUsd*58.7;  
+  
+lastResult2=  
+`USD: ${usd.toFixed(2)} $  
+Frè: ${fee.toFixed(2)} $  
+Kliyan jwenn: ${finalUsd.toFixed(2)} $  
+Pesos: ${pesos.toFixed(2)} DOP`;  
+  
+document.getElementById("result2").innerText=lastResult2;  
+}  
+  
+function sendWhatsApp1(){  
+let url="https://wa.me/18096183282?text="+encodeURIComponent("MK TRANSFER RESULT:\n"+lastResult1);  
+window.open(url,"_blank");  
+}  
+  
+function sendWhatsApp2(){  
+let url="https://wa.me/18096183282?text="+encodeURIComponent("MK TRANSFER RESULT:\n"+lastResult2);  
+window.open(url,"_blank");  
+}  
+  
+</script>  </body>  
+</html>  
